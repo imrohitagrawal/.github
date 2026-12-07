@@ -776,7 +776,7 @@ jobs:
       # hashFiles below.
       - name: Install uv
         if: steps.detect.outputs.uses_uv == 'true'
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           # No `python-version` here: setup-uv@v3 does not accept one (added in v5)
           # and Actions ignores unknown inputs with only a warning. Python comes from
@@ -816,7 +816,7 @@ jobs:
       # self-test fixture except node-pnpm-only) - keeps the real caching win.
       - name: Install Node.js
         if: steps.detect.outputs.has_package_json == 'true' || steps.detect.outputs.uses_node == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '20'
           cache: ${{ steps.detect.outputs.has_package_json == 'true' && steps.detect.outputs.node_package_manager == 'npm' && 'npm' || '' }}
